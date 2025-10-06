@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    
+    <t t-name="mail.ActivityListPopover" t-inherit="mail.ActivityListPopover" t-inherit-mode="extension">
+        <xpath expr="//button[@t-on-click='onClickAddActivityButton']" position="before">
+            <div t-if="salespersonName" class="o_salesperson_m2o_field p-3 bg-light border-top">
+                <div class="d-flex align-items-center">
+                    <i class="fa fa-user text-info me-2"/>
+                    <strong class="me-2">Salesperson:</strong>
+                    <span class="badge bg-info" t-esc="salespersonName"/>
+                </div>
+            </div>
+        </xpath>
+    </t>
+
+</templates>

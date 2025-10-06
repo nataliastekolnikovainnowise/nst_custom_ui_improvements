@@ -1,0 +1,10 @@
+/* Убираем красное выделение только для string (label), оставляем подсветку input */
+.o_form_view .o_form_label.o_required {
+    color: inherit !important;   /* возвращаем стандартный цвет текста */
+}
+
+.o_form_view .o_field_invalid .o_form_label {
+    color: inherit !important;   /* даже если поле пустое, label не красный */
+}
+
+/* Подсветка input (заливка) остаётся как есть */

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Добавляем колонку Salesperson в список активностей -->
+    <record id="view_activity_list_salesperson" model="ir.ui.view">
+        <field name="name">mail.activity.list.salesperson</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="mail.mail_activity_view_tree"/>
+        <field name="arch" type="xml">
+            
+            <!-- Добавляем поле salesperson после assigned_to -->
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="salesperson_id" string="Salesperson" optional="show"/>
+            </xpath>
+            
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,11 @@
+/* Убираем красный цвет у label (строки с названием поля) */
+.o_form_label.o_required,
+.o_form_label.o_field_invalid {
+    color: inherit !important;  /* возвращаем нормальный цвет */
+}
+
+/* Оставляем подсветку только у самого input (обязательное поле) */
+.o_field_widget.o_field_invalid .o_input {
+    background-color: #ffe6e6 !important;  /* мягкая подсветка поля */
+    border-color: #ff0000 !important;      /* красная рамка */
+}

@@ -1,0 +1,199 @@
+/* ========================================
+   ЗАДАНИЕ 5: READONLY FIELDS HIGHLIGHTING IN SO LINES
+   ======================================== */
+
+/* Основная подсветка для readonly полей в sale.order_line */
+.o_field_one2many[name="order_line"] tbody tr td.o_readonly_modifier,
+.o_field_one2many[name="order_line"] tbody tr td[name="qty_delivered"],
+.o_field_one2many[name="order_line"] tbody tr td[name="qty_invoiced"] {
+    background-color: #e8f4f8 !important;
+    border-left: 3px solid #17a2b8 !important;
+    transition: background-color 0.2s ease;
+}
+
+/* Общая подсветка для всех readonly полей в o2m */
+.o_field_one2many .o_list_table tbody td.o_readonly_modifier {
+    background-color: #f0f8ff !important;
+}
+
+/* Hover эффект */
+.o_field_one2many tbody tr:hover td.o_readonly_modifier,
+.o_field_one2many tbody tr:hover td[name="qty_delivered"],
+.o_field_one2many tbody tr:hover td[name="qty_invoiced"] {
+    background-color: #d4edff !important;
+}
+
+/* Disabled элементы внутри readonly полей */
+.o_readonly_modifier input[disabled],
+.o_readonly_modifier select[disabled],
+.o_readonly_modifier textarea[disabled] {
+    background-color: transparent !important;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* ========================================
+   ЗАДАНИЕ 6: READONLY FIELDS IN OPTIONAL PRODUCTS
+   ======================================== */
+
+/* Подсветка для readonly полей в optional products */
+.o_field_one2many[name="optional_product_ids"] tbody tr td.o_readonly_modifier,
+.o_field_one2many[name="optional_product_ids"] tbody tr td[name="price_unit"],
+.o_field_one2many[name="optional_product_ids"] tbody tr td[name="product_uom_qty"] {
+    background-color: #f8f3ff !important; /* лаванда */
+    border-left: 3px solid #b17cf5 !important; /* сиреневая полоса */
+    transition: background-color 0.2s ease;
+}
+
+/* Hover эффект */
+.o_field_one2many[name="optional_product_ids"] tbody tr:hover td.o_readonly_modifier,
+.o_field_one2many[name="optional_product_ids"] tbody tr:hover td[name="price_unit"],
+.o_field_one2many[name="optional_product_ids"] tbody tr:hover td[name="product_uom_qty"] {
+    background-color: #ede4ff !important;
+}
+
+/* Disabled элементы внутри readonly */
+.o_field_one2many[name="optional_product_ids"] input[disabled],
+.o_field_one2many[name="optional_product_ids"] select[disabled],
+.o_field_one2many[name="optional_product_ids"] textarea[disabled] {
+    background-color: transparent !important;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* ========================================
+   ЗАДАНИЕ 3: SYSTRAY DATE WIDGET STYLES
+   ======================================== */
+
+.o_systray_date {
+    display: flex;
+    align-items: center;   /* вертикальное выравнивание */
+    justify-content: center;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #17a2b8;        /* основной цвет (бирюзовый) */
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+    margin: 0 6px;
+    line-height: 1.4;      /* выравнивание текста */
+}
+
+.o_systray_date:hover {
+    background-color: rgba(23, 162, 184, 0.1);
+    color: #0d6efd; /* синий при hover */
+}
+
+.o_systray_date:active {
+    background-color: rgba(23, 162, 184, 0.2);
+}
+
+.o_systray_date i {
+    font-size: 14px;
+    margin-right: 6px;
+    color: #17a2b8;
+}
+
+/* ========================================
+   ЗАДАНИЕ 4: SALESPERSON IN ACTIVITIES/CLOCK
+   ======================================== */
+
+.o_salesperson_info {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 8px;
+}
+
+.o_salesperson_info .badge {
+    font-size: 11px;
+    padding: 3px 8px;
+    font-weight: 500;
+}
+
+.o_salesperson_badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.o_salesperson_badge_inline {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 4px;
+    margin-left: 8px;
+}
+
+.o_activity_salesperson {
+    padding: 8px 12px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    border-left: 3px solid #17a2b8;
+}
+
+.o_activity_salesperson .badge {
+    font-size: 12px;
+    padding: 4px 10px;
+    font-weight: 500;
+}
+
+.o_activity_salesperson_detail {
+    padding: 10px;
+    margin: 10px 0;
+    border-left: 3px solid #0d6efd;
+}
+
+.o_salesperson_detail_info {
+    display: block !important;
+}
+
+/* ========================================
+   ЗАДАНИЕ 2: REMOVE RED HIGHLIGHT (для STRING полей)
+   ======================================== */
+
+/* Убираем красный цвет текста и border у STRING полей */
+.o_field_char.o_field_invalid input,
+.o_field_char.o_field_invalid textarea,
+.o_field_text.o_field_invalid input,
+.o_field_text.o_field_invalid textarea {
+    border-color: #ced4da !important;
+    color: inherit !important;
+    box-shadow: none !important;
+}
+
+/* Убираем красный цвет с лейблов STRING полей */
+.o_field_char.o_field_invalid label,
+.o_field_text.o_field_invalid label,
+.o_field_char.o_field_invalid .o_form_label,
+.o_field_text.o_field_invalid .o_form_label {
+    color: #212529 !important;
+}
+
+/* Сохраняем звездочку для обязательных полей */
+.o_required_modifier .o_form_label:after,
+.o_required_modifier label:after {
+    content: " *";
+    color: #dc3545;
+    margin-left: 2px;
+    font-weight: bold;
+}
+
+/* ========================================
+   ДОПОЛНИТЕЛЬНЫЕ УЛУЧШЕНИЯ UI
+   ======================================== */
+
+/* Улучшенные переходы для полей */
+.o_field_widget input,
+.o_field_widget select,
+.o_field_widget textarea {
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+/* Focus стиль */
+.o_field_widget input:focus,
+.o_field_widget select:focus,
+.o_field_widget textarea:focus {
+    border-color: #80bdff !important;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25) !important;
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Применяем кастомный виджет к order_line -->
+    <record id="view_order_form_one2many_single_line" model="ir.ui.view">
+        <field name="name">sale.order.form.one2many.single.line</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']" position="attributes">
+                <attribute name="widget">one2many_single_line</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

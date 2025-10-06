@@ -1,0 +1,36 @@
+# Ignore Python cache
+__pycache__/
+*.py[cod]
+
+# Ignore compiled files
+*.pyo
+*.pyd
+*.so
+
+# Ignore Odoo logs and temporary files
+*.log
+*.tmp
+
+# Ignore VSCode and PyCharm configs
+.vscode/
+.idea/
+
+# Ignore system files
+.DS_Store
+Thumbs.db
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Backup and temporary JS files
+*.OLD
+*.DISABLED
+*_backup_*.js
+
+# Editor and system files
+*.swp
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
